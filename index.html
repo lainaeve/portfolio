@@ -6,232 +6,203 @@
   <title>Soul Aligned Travels</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
 
-  <!-- Navigation -->
+  <!-- NAV -->
   <nav class="nav" id="nav">
-    <div class="nav__brand">
-      <a href="index.html">Soul Aligned Travels</a>
-    </div>
-    <button class="nav__toggle" id="navToggle" aria-label="Toggle menu">
-      <span></span><span></span><span></span>
+    <a href="index.html" class="nav__logo">Soul Aligned Travels</a>
+    <button class="nav__burger" id="navBurger" aria-label="Menu">
+      <span></span><span></span>
     </button>
-    <ul class="nav__links" id="navLinks">
-      <li><a href="index.html" class="active">Home</a></li>
-      <li><a href="projects.html">Journeys</a></li>
+    <ul class="nav__menu" id="navMenu">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="projects.html">Work</a></li>
       <li><a href="#about">About</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
   </nav>
 
-  <!-- Hero -->
+  <!-- HERO -->
   <section class="hero">
-    <div class="hero__bg">
-      <div class="hero__overlay"></div>
-      <div class="hero__img" aria-hidden="true"></div>
+    <div class="hero__visual">
+      <div class="hero__img hero__img--1"></div>
+      <div class="hero__img hero__img--2"></div>
+      <div class="hero__img hero__img--3"></div>
     </div>
-    <div class="hero__content">
-      <p class="hero__eyebrow">Welcome to</p>
+    <div class="hero__dim"></div>
+    <div class="hero__copy">
+      <p class="hero__pre">Est. 2020</p>
       <h1 class="hero__title">Soul Aligned<br /><em>Travels</em></h1>
-      <p class="hero__sub">Journeys that awaken the spirit &amp; nourish the soul</p>
-      <a href="projects.html" class="btn btn--outline">Explore Journeys</a>
+      <p class="hero__tag">Journeys that awaken the spirit &amp; nourish the soul</p>
+      <a href="projects.html" class="cta-link">
+        <span>View Work</span>
+        <svg width="48" height="1" viewBox="0 0 48 1"><line x1="0" y1="0.5" x2="48" y2="0.5" stroke="currentColor"/></svg>
+      </a>
     </div>
-    <div class="hero__scroll" aria-hidden="true">
-      <span>scroll</span>
-      <div class="hero__scroll-line"></div>
-    </div>
-  </section>
-
-  <!-- Intro Banner -->
-  <section class="banner">
-    <div class="container">
-      <p class="banner__text">"Not all those who wander are lost — some are finding themselves one destination at a time."</p>
+    <div class="hero__scroll-hint">
+      <span></span>
     </div>
   </section>
 
-  <!-- Featured Journeys -->
-  <section class="section section--light" id="featured">
-    <div class="container">
-      <div class="section__header">
-        <p class="section__eyebrow">Curated Experiences</p>
-        <h2 class="section__title">Featured Journeys</h2>
-        <p class="section__sub">Hand-picked destinations that resonate with depth, culture, and inner transformation.</p>
-      </div>
-      <div class="cards">
-        <article class="card">
-          <a href="project.html?id=bali" class="card__img-wrap">
-            <div class="card__img card__img--bali"></div>
-            <span class="card__tag">Spiritual</span>
-          </a>
-          <div class="card__body">
-            <p class="card__meta">Indonesia &bull; 14 days</p>
-            <h3 class="card__title"><a href="project.html?id=bali">Sacred Bali Immersion</a></h3>
-            <p class="card__desc">Temple ceremonies, rice terrace walks, and sunrise yoga at the heart of the Island of Gods.</p>
-            <a href="project.html?id=bali" class="card__link">Read more &rarr;</a>
-          </div>
-        </article>
-
-        <article class="card">
-          <a href="project.html?id=peru" class="card__img-wrap">
-            <div class="card__img card__img--peru"></div>
-            <span class="card__tag">Adventure</span>
-          </a>
-          <div class="card__body">
-            <p class="card__meta">Peru &bull; 10 days</p>
-            <h3 class="card__title"><a href="project.html?id=peru">Inca Trail Pilgrimage</a></h3>
-            <p class="card__desc">Follow ancient paths through cloud forests and mountain passes to the lost city of Machu Picchu.</p>
-            <a href="project.html?id=peru" class="card__link">Read more &rarr;</a>
-          </div>
-        </article>
-
-        <article class="card">
-          <a href="project.html?id=morocco" class="card__img-wrap">
-            <div class="card__img card__img--morocco"></div>
-            <span class="card__tag">Cultural</span>
-          </a>
-          <div class="card__body">
-            <p class="card__meta">Morocco &bull; 9 days</p>
-            <h3 class="card__title"><a href="project.html?id=morocco">Desert Soul of Morocco</a></h3>
-            <p class="card__desc">From the medinas of Marrakech to sleeping under the stars in the Sahara dunes of Merzouga.</p>
-            <a href="project.html?id=morocco" class="card__link">Read more &rarr;</a>
-          </div>
-        </article>
-      </div>
-      <div class="section__cta">
-        <a href="projects.html" class="btn btn--primary">View All Journeys</a>
-      </div>
+  <!-- REEL — thin horizontal strip of destinations -->
+  <div class="reel">
+    <div class="reel__track">
+      <span>Bali</span><span aria-hidden="true">&bull;</span>
+      <span>Peru</span><span aria-hidden="true">&bull;</span>
+      <span>Morocco</span><span aria-hidden="true">&bull;</span>
+      <span>Patagonia</span><span aria-hidden="true">&bull;</span>
+      <span>Japan</span><span aria-hidden="true">&bull;</span>
+      <span>Iceland</span><span aria-hidden="true">&bull;</span>
+      <span>India</span><span aria-hidden="true">&bull;</span>
+      <span>Greece</span><span aria-hidden="true">&bull;</span>
+      <span>Costa Rica</span><span aria-hidden="true">&bull;</span>
+      <!-- repeat for seamless loop -->
+      <span>Bali</span><span aria-hidden="true">&bull;</span>
+      <span>Peru</span><span aria-hidden="true">&bull;</span>
+      <span>Morocco</span><span aria-hidden="true">&bull;</span>
+      <span>Patagonia</span><span aria-hidden="true">&bull;</span>
+      <span>Japan</span><span aria-hidden="true">&bull;</span>
+      <span>Iceland</span><span aria-hidden="true">&bull;</span>
+      <span>India</span><span aria-hidden="true">&bull;</span>
+      <span>Greece</span><span aria-hidden="true">&bull;</span>
+      <span>Costa Rica</span><span aria-hidden="true">&bull;</span>
     </div>
-  </section>
+  </div>
 
-  <!-- About -->
-  <section class="section about" id="about">
-    <div class="container about__grid">
-      <div class="about__img-col">
-        <div class="about__img-frame">
-          <div class="about__img"></div>
+  <!-- SELECTED WORK -->
+  <section class="selected">
+    <header class="selected__head">
+      <p class="label">Selected Journeys</p>
+      <a href="projects.html" class="text-link">View all &rarr;</a>
+    </header>
+
+    <div class="sel-grid">
+      <!-- large -->
+      <a href="project.html?id=bali" class="sel-item sel-item--large">
+        <div class="sel-item__img sel-item__img--bali"></div>
+        <div class="sel-item__overlay">
+          <p class="sel-item__cat">Spiritual</p>
+          <h2 class="sel-item__title">Sacred Bali<br />Immersion</h2>
+          <p class="sel-item__loc">Indonesia &mdash; 14 days</p>
         </div>
-        <div class="about__accent"></div>
+      </a>
+      <!-- stacked pair -->
+      <div class="sel-stack">
+        <a href="project.html?id=peru" class="sel-item">
+          <div class="sel-item__img sel-item__img--peru"></div>
+          <div class="sel-item__overlay">
+            <p class="sel-item__cat">Adventure</p>
+            <h2 class="sel-item__title">Inca Trail<br />Pilgrimage</h2>
+            <p class="sel-item__loc">Peru &mdash; 10 days</p>
+          </div>
+        </a>
+        <a href="project.html?id=morocco" class="sel-item">
+          <div class="sel-item__img sel-item__img--morocco"></div>
+          <div class="sel-item__overlay">
+            <p class="sel-item__cat">Cultural</p>
+            <h2 class="sel-item__title">Desert Soul<br />of Morocco</h2>
+            <p class="sel-item__loc">Morocco &mdash; 9 days</p>
+          </div>
+        </a>
       </div>
-      <div class="about__content">
-        <p class="section__eyebrow">About Me</p>
-        <h2 class="section__title">Traveler. Seeker.<br /><em>Storyteller.</em></h2>
-        <p>I believe that travel is the most profound teacher — one that strips away the familiar and invites you to meet yourself anew. Every journey I take is less about the destination and more about what it reveals.</p>
-        <p>Soul Aligned Travels is where I document those revelations: the quiet mornings in ancient temples, the conversations with strangers who become guides, the moments that shatter assumptions and open the heart.</p>
-        <p>Whether you're planning a solo pilgrimage or simply hungry for inspiration, you're in the right place.</p>
-        <div class="about__stats">
-          <div class="stat">
-            <span class="stat__num">42+</span>
-            <span class="stat__label">Countries</span>
+    </div>
+
+    <div class="sel-grid sel-grid--rev">
+      <div class="sel-stack">
+        <a href="project.html?id=japan" class="sel-item">
+          <div class="sel-item__img sel-item__img--japan"></div>
+          <div class="sel-item__overlay">
+            <p class="sel-item__cat">Cultural</p>
+            <h2 class="sel-item__title">Japan: Ancient<br />&amp; Electric</h2>
+            <p class="sel-item__loc">Japan &mdash; 16 days</p>
           </div>
-          <div class="stat">
-            <span class="stat__num">6</span>
-            <span class="stat__label">Continents</span>
+        </a>
+        <a href="project.html?id=iceland" class="sel-item">
+          <div class="sel-item__img sel-item__img--iceland"></div>
+          <div class="sel-item__overlay">
+            <p class="sel-item__cat">Adventure</p>
+            <h2 class="sel-item__title">Iceland: Fire<br />&amp; Ice</h2>
+            <p class="sel-item__loc">Iceland &mdash; 8 days</p>
           </div>
-          <div class="stat">
-            <span class="stat__num">100+</span>
-            <span class="stat__label">Stories</span>
-          </div>
+        </a>
+      </div>
+      <a href="project.html?id=patagonia" class="sel-item sel-item--large">
+        <div class="sel-item__img sel-item__img--patagonia"></div>
+        <div class="sel-item__overlay">
+          <p class="sel-item__cat">Nature</p>
+          <h2 class="sel-item__title">Patagonia —<br />Edge of the World</h2>
+          <p class="sel-item__loc">Chile &mdash; 12 days</p>
         </div>
-        <a href="projects.html" class="btn btn--primary">See My Journeys</a>
-      </div>
+      </a>
     </div>
   </section>
 
-  <!-- Values Strip -->
-  <section class="values">
-    <div class="container values__grid">
-      <div class="value">
-        <div class="value__icon">&#9788;</div>
-        <h3>Mindful Travel</h3>
-        <p>Slow down, be present, and let each place teach you something new.</p>
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <div class="about__img-col">
+      <div class="about__photo"></div>
+    </div>
+    <div class="about__text-col">
+      <p class="label">About</p>
+      <h2 class="about__heading">Traveler.<br />Seeker.<br /><em>Storyteller.</em></h2>
+      <p class="about__bio">I believe that travel is the most profound teacher — one that strips away the familiar and invites you to meet yourself anew. Every journey I take is less about the destination and more about what it reveals.</p>
+      <p class="about__bio">Soul Aligned Travels is where I document those revelations: the quiet mornings in ancient temples, the conversations with strangers who become guides, the moments that shatter assumptions and open the heart.</p>
+      <div class="about__nums">
+        <div class="num">
+          <span class="num__n">42+</span>
+          <span class="num__l">Countries</span>
+        </div>
+        <div class="num">
+          <span class="num__n">6</span>
+          <span class="num__l">Continents</span>
+        </div>
+        <div class="num">
+          <span class="num__n">100+</span>
+          <span class="num__l">Stories</span>
+        </div>
       </div>
-      <div class="value">
-        <div class="value__icon">&#9670;</div>
-        <h3>Cultural Respect</h3>
-        <p>Honor local traditions, support communities, and leave places better than you found them.</p>
-      </div>
-      <div class="value">
-        <div class="value__icon">&#10022;</div>
-        <h3>Inner Alignment</h3>
-        <p>Every journey is also an inner one — travel as a path to self-discovery and soul growth.</p>
-      </div>
+      <a href="projects.html" class="cta-link">
+        <span>See the work</span>
+        <svg width="48" height="1" viewBox="0 0 48 1"><line x1="0" y1="0.5" x2="48" y2="0.5" stroke="currentColor"/></svg>
+      </a>
     </div>
   </section>
 
-  <!-- Testimonials -->
-  <section class="section section--light" id="testimonials">
-    <div class="container">
-      <div class="section__header">
-        <p class="section__eyebrow">Kind Words</p>
-        <h2 class="section__title">From Fellow Travelers</h2>
-      </div>
-      <div class="testimonials">
-        <blockquote class="testimonial">
-          <p>"Soul Aligned Travels changed how I see the world. The itinerary for Bali was perfectly balanced between adventure and reflection."</p>
-          <footer>— Maya R., California</footer>
-        </blockquote>
-        <blockquote class="testimonial">
-          <p>"The Morocco guide was unlike anything I'd found online — soulful, practical, and full of hidden gems. An absolute must-read."</p>
-          <footer>— James T., London</footer>
-        </blockquote>
-        <blockquote class="testimonial">
-          <p>"I came back from the Inca Trail feeling more aligned with myself than I have in years. This blog gave me the courage to go."</p>
-          <footer>— Priya M., Toronto</footer>
-        </blockquote>
-      </div>
-    </div>
-  </section>
-
-  <!-- Contact -->
-  <section class="section contact" id="contact">
-    <div class="container contact__grid">
-      <div class="contact__info">
-        <p class="section__eyebrow">Get in Touch</p>
-        <h2 class="section__title">Let's Connect</h2>
-        <p>Have a question, collaboration idea, or just want to share your own journey? I'd love to hear from you.</p>
-        <ul class="contact__details">
-          <li><span>Email</span> <a href="mailto:hello@soulalignedtravels.com">hello@soulalignedtravels.com</a></li>
-          <li><span>Instagram</span> <a href="#">@soulalignedtravels</a></li>
-          <li><span>Location</span> Wherever the world takes me</li>
-        </ul>
-      </div>
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <div class="contact__inner">
+      <p class="label">Get in Touch</p>
+      <h2 class="contact__heading">Let's plan<br /><em>your journey.</em></h2>
+      <p class="contact__sub">Have a question, collaboration idea, or just want to share your own story?</p>
       <form class="contact__form" id="contactForm">
-        <div class="form__group">
-          <label for="name">Your Name</label>
-          <input type="text" id="name" name="name" placeholder="Jane Doe" required />
+        <div class="cform__row">
+          <input type="text" name="name" placeholder="Your name" required />
+          <input type="email" name="email" placeholder="Email address" required />
         </div>
-        <div class="form__group">
-          <label for="email">Email Address</label>
-          <input type="email" id="email" name="email" placeholder="jane@example.com" required />
-        </div>
-        <div class="form__group">
-          <label for="message">Message</label>
-          <textarea id="message" name="message" rows="5" placeholder="Tell me what's on your heart..." required></textarea>
-        </div>
-        <button type="submit" class="btn btn--primary btn--full">Send Message</button>
-        <p class="form__success" id="formSuccess">Thank you! I'll be in touch soon.</p>
+        <textarea name="message" rows="4" placeholder="Tell me what's on your heart…" required></textarea>
+        <button type="submit" class="cform__btn">Send message</button>
+        <p class="cform__ok" id="formOk">Thank you — I'll be in touch soon.</p>
       </form>
+      <div class="contact__links">
+        <a href="mailto:hello@soulalignedtravels.com">hello@soulalignedtravels.com</a>
+        <a href="#">@soulalignedtravels</a>
+      </div>
     </div>
   </section>
 
-  <!-- Footer -->
+  <!-- FOOTER -->
   <footer class="footer">
-    <div class="container footer__inner">
-      <div class="footer__brand">
-        <p class="footer__name">Soul Aligned Travels</p>
-        <p class="footer__tagline">Journeys that nourish the soul.</p>
-      </div>
-      <nav class="footer__nav">
-        <a href="index.html">Home</a>
-        <a href="projects.html">Journeys</a>
-        <a href="#about">About</a>
-        <a href="#contact">Contact</a>
-      </nav>
-      <p class="footer__copy">&copy; 2026 Soul Aligned Travels. Made with love &amp; wanderlust.</p>
-    </div>
+    <p class="footer__brand">Soul Aligned Travels</p>
+    <nav class="footer__nav">
+      <a href="index.html">Home</a>
+      <a href="projects.html">Work</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <p class="footer__copy">&copy; 2026 Soul Aligned Travels</p>
   </footer>
 
   <script src="main.js"></script>

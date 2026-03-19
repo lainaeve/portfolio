@@ -6,141 +6,131 @@
   <title>Journey — Soul Aligned Travels</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
 
-  <!-- Navigation -->
+  <!-- NAV -->
   <nav class="nav" id="nav">
-    <div class="nav__brand">
-      <a href="index.html">Soul Aligned Travels</a>
-    </div>
-    <button class="nav__toggle" id="navToggle" aria-label="Toggle menu">
-      <span></span><span></span><span></span>
+    <a href="index.html" class="nav__logo">Soul Aligned Travels</a>
+    <button class="nav__burger" id="navBurger" aria-label="Menu">
+      <span></span><span></span>
     </button>
-    <ul class="nav__links" id="navLinks">
+    <ul class="nav__menu" id="navMenu">
       <li><a href="index.html">Home</a></li>
-      <li><a href="projects.html" class="active">Journeys</a></li>
+      <li><a href="projects.html" class="active">Work</a></li>
       <li><a href="index.html#about">About</a></li>
       <li><a href="index.html#contact">Contact</a></li>
     </ul>
   </nav>
 
-  <!-- Journey Hero (dynamic) -->
-  <section class="journey-hero" id="journeyHero">
-    <div class="journey-hero__overlay"></div>
-    <div class="journey-hero__content">
-      <a href="projects.html" class="journey-hero__back">&larr; All Journeys</a>
-      <span class="card__tag" id="journeyTag">Spiritual</span>
-      <h1 class="journey-hero__title" id="journeyTitle">Sacred Bali Immersion</h1>
-      <p class="journey-hero__meta" id="journeyMeta">Indonesia &bull; 14 days &bull; Apr – Oct</p>
+  <!-- FULL-SCREEN HERO -->
+  <section class="jrny-hero" id="jrnyHero">
+    <div class="jrny-hero__dim"></div>
+    <div class="jrny-hero__copy">
+      <a href="projects.html" class="jrny-back">&larr; All Journeys</a>
+      <p class="jrny-cat label" id="jrnyCat">Spiritual</p>
+      <h1 class="jrny-title" id="jrnyTitle">Sacred Bali Immersion</h1>
+      <p class="jrny-meta" id="jrnyMeta">Indonesia &bull; 14 days &bull; Apr – Oct</p>
     </div>
   </section>
 
-  <!-- Journey Body -->
-  <article class="journey-body" id="journeyBody">
-    <div class="container journey-body__grid">
+  <!-- ARTICLE -->
+  <article class="jrny-article">
 
-      <!-- Main Content -->
-      <div class="journey-main" id="journeyMain">
-        <!-- Populated by JS or default content below -->
+    <!-- intro strip -->
+    <div class="jrny-intro">
+      <div class="jrny-intro__left" id="jrnyIntroLeft">
+        <p>Temple ceremonies, rice terrace walks, and sunrise yoga at the heart of the Island of Gods. A 14-day immersion designed to let Bali's sacred heart work on you.</p>
       </div>
-
-      <!-- Sidebar -->
-      <aside class="journey-sidebar" id="journeySidebar">
-        <div class="sidebar-card">
-          <h3>Trip Details</h3>
-          <ul class="sidebar-list" id="sidebarDetails">
-            <li><span>Destination</span> <strong id="sdDest">Bali, Indonesia</strong></li>
-            <li><span>Duration</span> <strong id="sdDur">14 days</strong></li>
-            <li><span>Best Time</span> <strong id="sdTime">April &ndash; October</strong></li>
-            <li><span>Category</span> <strong id="sdCat">Spiritual &amp; Wellness</strong></li>
-            <li><span>Difficulty</span> <strong id="sdDiff">Moderate</strong></li>
-          </ul>
-        </div>
-        <div class="sidebar-card">
-          <h3>Highlights</h3>
-          <ul class="highlights-list" id="sidebarHighlights">
-            <li>Sunrise ceremony at Pura Besakih</li>
-            <li>Rice terrace walk in Tegallalang</li>
-            <li>Daily yoga &amp; meditation</li>
-            <li>Traditional Kecak fire dance</li>
-            <li>Cooking class with a local family</li>
-          </ul>
-        </div>
-        <div class="sidebar-card sidebar-card--cta">
-          <p>Inspired by this journey?</p>
-          <a href="index.html#contact" class="btn btn--primary btn--full">Let's Plan Yours</a>
-        </div>
-      </aside>
-
+      <ul class="jrny-specs" id="jrnySpecs">
+        <li><span>Destination</span><strong>Bali, Indonesia</strong></li>
+        <li><span>Duration</span><strong>14 days</strong></li>
+        <li><span>Best time</span><strong>Apr – Oct</strong></li>
+        <li><span>Category</span><strong>Spiritual &amp; Wellness</strong></li>
+        <li><span>Difficulty</span><strong>Moderate</strong></li>
+      </ul>
     </div>
+
+    <!-- full-bleed image -->
+    <div class="jrny-img jrny-img--full" id="jrnyImgFull"></div>
+
+    <!-- body text -->
+    <div class="jrny-body" id="jrnyBody">
+      <!-- populated by JS -->
+    </div>
+
+    <!-- second image -->
+    <div class="jrny-img jrny-img--half-pair">
+      <div class="jrny-img__half" id="jrnyImg2a"></div>
+      <div class="jrny-img__half" id="jrnyImg2b"></div>
+    </div>
+
+    <!-- highlights -->
+    <div class="jrny-highlights">
+      <p class="label">Highlights</p>
+      <ul class="jrny-hl-list" id="jrnyHlList">
+        <li>Sunrise ceremony at Pura Besakih</li>
+        <li>Rice terrace walk in Tegallalang</li>
+        <li>Daily yoga &amp; meditation</li>
+        <li>Traditional Kecak fire dance</li>
+        <li>Cooking class with a local family</li>
+      </ul>
+    </div>
+
+    <!-- CTA -->
+    <div class="jrny-cta">
+      <p>Inspired by this journey?</p>
+      <a href="index.html#contact" class="cta-link">
+        <span>Let's plan yours</span>
+        <svg width="48" height="1" viewBox="0 0 48 1"><line x1="0" y1="0.5" x2="48" y2="0.5" stroke="currentColor"/></svg>
+      </a>
+    </div>
+
   </article>
 
-  <!-- More Journeys -->
-  <section class="section section--light">
-    <div class="container">
-      <div class="section__header">
-        <p class="section__eyebrow">Keep Exploring</p>
-        <h2 class="section__title">More Journeys</h2>
-      </div>
-      <div class="cards" id="relatedCards">
-        <article class="card">
-          <a href="project.html?id=peru" class="card__img-wrap">
-            <div class="card__img card__img--peru"></div>
-            <span class="card__tag">Adventure</span>
-          </a>
-          <div class="card__body">
-            <p class="card__meta">Peru &bull; 10 days</p>
-            <h3 class="card__title"><a href="project.html?id=peru">Inca Trail Pilgrimage</a></h3>
-            <p class="card__desc">Ancient paths through cloud forests to Machu Picchu.</p>
-            <a href="project.html?id=peru" class="card__link">Read more &rarr;</a>
-          </div>
-        </article>
-        <article class="card">
-          <a href="project.html?id=morocco" class="card__img-wrap">
-            <div class="card__img card__img--morocco"></div>
-            <span class="card__tag">Cultural</span>
-          </a>
-          <div class="card__body">
-            <p class="card__meta">Morocco &bull; 9 days</p>
-            <h3 class="card__title"><a href="project.html?id=morocco">Desert Soul of Morocco</a></h3>
-            <p class="card__desc">Medinas, mountains, and stars over the Sahara.</p>
-            <a href="project.html?id=morocco" class="card__link">Read more &rarr;</a>
-          </div>
-        </article>
-        <article class="card">
-          <a href="project.html?id=japan" class="card__img-wrap">
-            <div class="card__img card__img--japan"></div>
-            <span class="card__tag">Cultural</span>
-          </a>
-          <div class="card__body">
-            <p class="card__meta">Japan &bull; 16 days</p>
-            <h3 class="card__title"><a href="project.html?id=japan">Japan: Ancient &amp; Electric</a></h3>
-            <p class="card__desc">Zen gardens, neon cities, and cherry blossoms.</p>
-            <a href="project.html?id=japan" class="card__link">Read more &rarr;</a>
-          </div>
-        </article>
-      </div>
+  <!-- MORE WORK -->
+  <section class="more-work">
+    <p class="label">More Journeys</p>
+    <div class="more-work__grid" id="moreGrid">
+      <a href="project.html?id=peru" class="gal-item">
+        <div class="gal-item__bg gal-item__bg--peru"></div>
+        <div class="gal-item__info">
+          <span class="gal-item__cat">Adventure</span>
+          <h2 class="gal-item__title">Inca Trail Pilgrimage</h2>
+          <p class="gal-item__meta">Peru &bull; 10 days</p>
+        </div>
+      </a>
+      <a href="project.html?id=morocco" class="gal-item">
+        <div class="gal-item__bg gal-item__bg--morocco"></div>
+        <div class="gal-item__info">
+          <span class="gal-item__cat">Cultural</span>
+          <h2 class="gal-item__title">Desert Soul of Morocco</h2>
+          <p class="gal-item__meta">Morocco &bull; 9 days</p>
+        </div>
+      </a>
+      <a href="project.html?id=japan" class="gal-item">
+        <div class="gal-item__bg gal-item__bg--japan"></div>
+        <div class="gal-item__info">
+          <span class="gal-item__cat">Cultural</span>
+          <h2 class="gal-item__title">Japan: Ancient &amp; Electric</h2>
+          <p class="gal-item__meta">Japan &bull; 16 days</p>
+        </div>
+      </a>
     </div>
   </section>
 
-  <!-- Footer -->
+  <!-- FOOTER -->
   <footer class="footer">
-    <div class="container footer__inner">
-      <div class="footer__brand">
-        <p class="footer__name">Soul Aligned Travels</p>
-        <p class="footer__tagline">Journeys that nourish the soul.</p>
-      </div>
-      <nav class="footer__nav">
-        <a href="index.html">Home</a>
-        <a href="projects.html">Journeys</a>
-        <a href="index.html#about">About</a>
-        <a href="index.html#contact">Contact</a>
-      </nav>
-      <p class="footer__copy">&copy; 2026 Soul Aligned Travels. Made with love &amp; wanderlust.</p>
-    </div>
+    <p class="footer__brand">Soul Aligned Travels</p>
+    <nav class="footer__nav">
+      <a href="index.html">Home</a>
+      <a href="projects.html">Work</a>
+      <a href="index.html#about">About</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+    <p class="footer__copy">&copy; 2026 Soul Aligned Travels</p>
   </footer>
 
   <script src="main.js"></script>

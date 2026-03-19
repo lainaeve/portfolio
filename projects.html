@@ -3,208 +3,142 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>All Journeys — Soul Aligned Travels</title>
+  <title>Work — Soul Aligned Travels</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
 
-  <!-- Navigation -->
-  <nav class="nav" id="nav">
-    <div class="nav__brand">
-      <a href="index.html">Soul Aligned Travels</a>
-    </div>
-    <button class="nav__toggle" id="navToggle" aria-label="Toggle menu">
-      <span></span><span></span><span></span>
+  <!-- NAV -->
+  <nav class="nav nav--dark" id="nav">
+    <a href="index.html" class="nav__logo">Soul Aligned Travels</a>
+    <button class="nav__burger" id="navBurger" aria-label="Menu">
+      <span></span><span></span>
     </button>
-    <ul class="nav__links" id="navLinks">
+    <ul class="nav__menu" id="navMenu">
       <li><a href="index.html">Home</a></li>
-      <li><a href="projects.html" class="active">Journeys</a></li>
+      <li><a href="projects.html" class="active">Work</a></li>
       <li><a href="index.html#about">About</a></li>
       <li><a href="index.html#contact">Contact</a></li>
     </ul>
   </nav>
 
-  <!-- Page Hero -->
-  <section class="page-hero">
-    <div class="page-hero__overlay"></div>
-    <div class="page-hero__content">
-      <p class="section__eyebrow">All Destinations</p>
-      <h1 class="page-hero__title">The Journeys</h1>
-      <p class="page-hero__sub">A curated archive of destinations, pilgrimages, and soul-expanding adventures.</p>
-    </div>
+  <!-- PAGE TITLE -->
+  <section class="pg-title">
+    <p class="label">All Journeys</p>
+    <h1 class="pg-title__h">The Work</h1>
   </section>
 
-  <!-- Filter Bar -->
-  <div class="filter-bar">
-    <div class="container filter-bar__inner">
-      <button class="filter-btn active" data-filter="all">All</button>
-      <button class="filter-btn" data-filter="spiritual">Spiritual</button>
-      <button class="filter-btn" data-filter="adventure">Adventure</button>
-      <button class="filter-btn" data-filter="cultural">Cultural</button>
-      <button class="filter-btn" data-filter="nature">Nature</button>
-    </div>
+  <!-- FILTER -->
+  <div class="gal-filter" id="galFilter">
+    <button class="gal-filter__btn active" data-filter="all">All</button>
+    <button class="gal-filter__btn" data-filter="spiritual">Spiritual</button>
+    <button class="gal-filter__btn" data-filter="adventure">Adventure</button>
+    <button class="gal-filter__btn" data-filter="cultural">Cultural</button>
+    <button class="gal-filter__btn" data-filter="nature">Nature</button>
   </div>
 
-  <!-- Journey Grid -->
-  <section class="section section--light">
-    <div class="container">
-      <div class="journey-grid" id="journeyGrid">
+  <!-- GALLERY GRID -->
+  <section class="gallery" id="gallery">
 
-        <article class="card" data-category="spiritual">
-          <a href="project.html?id=bali" class="card__img-wrap">
-            <div class="card__img card__img--bali"></div>
-            <span class="card__tag">Spiritual</span>
-          </a>
-          <div class="card__body">
-            <p class="card__meta">Indonesia &bull; 14 days &bull; Apr &ndash; Oct</p>
-            <h3 class="card__title"><a href="project.html?id=bali">Sacred Bali Immersion</a></h3>
-            <p class="card__desc">Temple ceremonies, rice terrace walks, and sunrise yoga at the heart of the Island of Gods.</p>
-            <a href="project.html?id=bali" class="card__link">Read more &rarr;</a>
-          </div>
-        </article>
-
-        <article class="card" data-category="adventure">
-          <a href="project.html?id=peru" class="card__img-wrap">
-            <div class="card__img card__img--peru"></div>
-            <span class="card__tag">Adventure</span>
-          </a>
-          <div class="card__body">
-            <p class="card__meta">Peru &bull; 10 days &bull; May &ndash; Sep</p>
-            <h3 class="card__title"><a href="project.html?id=peru">Inca Trail Pilgrimage</a></h3>
-            <p class="card__desc">Follow ancient paths through cloud forests and mountain passes to the lost city of Machu Picchu.</p>
-            <a href="project.html?id=peru" class="card__link">Read more &rarr;</a>
-          </div>
-        </article>
-
-        <article class="card" data-category="cultural">
-          <a href="project.html?id=morocco" class="card__img-wrap">
-            <div class="card__img card__img--morocco"></div>
-            <span class="card__tag">Cultural</span>
-          </a>
-          <div class="card__body">
-            <p class="card__meta">Morocco &bull; 9 days &bull; Year-round</p>
-            <h3 class="card__title"><a href="project.html?id=morocco">Desert Soul of Morocco</a></h3>
-            <p class="card__desc">From the medinas of Marrakech to sleeping under the stars in the Sahara dunes of Merzouga.</p>
-            <a href="project.html?id=morocco" class="card__link">Read more &rarr;</a>
-          </div>
-        </article>
-
-        <article class="card" data-category="nature">
-          <a href="project.html?id=patagonia" class="card__img-wrap">
-            <div class="card__img card__img--patagonia"></div>
-            <span class="card__tag">Nature</span>
-          </a>
-          <div class="card__body">
-            <p class="card__meta">Chile &bull; 12 days &bull; Nov &ndash; Mar</p>
-            <h3 class="card__title"><a href="project.html?id=patagonia">Patagonia — Edge of the World</a></h3>
-            <p class="card__desc">Towering granite peaks, turquoise lakes, and windswept pampas in one of Earth's last wild places.</p>
-            <a href="project.html?id=patagonia" class="card__link">Read more &rarr;</a>
-          </div>
-        </article>
-
-        <article class="card" data-category="spiritual">
-          <a href="project.html?id=india" class="card__img-wrap">
-            <div class="card__img card__img--india"></div>
-            <span class="card__tag">Spiritual</span>
-          </a>
-          <div class="card__body">
-            <p class="card__meta">India &bull; 21 days &bull; Oct &ndash; Mar</p>
-            <h3 class="card__title"><a href="project.html?id=india">Golden Triangle &amp; the Ganges</a></h3>
-            <p class="card__desc">Witness the Ganga Aarti at Varanasi, explore Rajasthan's palaces, and find stillness in Rishikesh.</p>
-            <a href="project.html?id=india" class="card__link">Read more &rarr;</a>
-          </div>
-        </article>
-
-        <article class="card" data-category="cultural">
-          <a href="project.html?id=japan" class="card__img-wrap">
-            <div class="card__img card__img--japan"></div>
-            <span class="card__tag">Cultural</span>
-          </a>
-          <div class="card__body">
-            <p class="card__meta">Japan &bull; 16 days &bull; Mar &ndash; Apr, Oct &ndash; Nov</p>
-            <h3 class="card__title"><a href="project.html?id=japan">Japan: Ancient &amp; Electric</a></h3>
-            <p class="card__desc">From Kyoto's zen gardens and mountain temples to the neon pulse of Tokyo — a study in beautiful contrasts.</p>
-            <a href="project.html?id=japan" class="card__link">Read more &rarr;</a>
-          </div>
-        </article>
-
-        <article class="card" data-category="adventure">
-          <a href="project.html?id=iceland" class="card__img-wrap">
-            <div class="card__img card__img--iceland"></div>
-            <span class="card__tag">Adventure</span>
-          </a>
-          <div class="card__body">
-            <p class="card__meta">Iceland &bull; 8 days &bull; Year-round</p>
-            <h3 class="card__title"><a href="project.html?id=iceland">Iceland: Fire &amp; Ice</a></h3>
-            <p class="card__desc">Geysers, glaciers, black sand beaches, and the northern lights dancing above volcanic terrain.</p>
-            <a href="project.html?id=iceland" class="card__link">Read more &rarr;</a>
-          </div>
-        </article>
-
-        <article class="card" data-category="nature">
-          <a href="project.html?id=costa-rica" class="card__img-wrap">
-            <div class="card__img card__img--costa-rica"></div>
-            <span class="card__tag">Nature</span>
-          </a>
-          <div class="card__body">
-            <p class="card__meta">Costa Rica &bull; 10 days &bull; Dec &ndash; Apr</p>
-            <h3 class="card__title"><a href="project.html?id=costa-rica">Pura Vida: Rainforest &amp; Coast</a></h3>
-            <p class="card__desc">Zip through cloud forests, spot sloths at dawn, and unwind on remote Pacific beaches. Pure life.</p>
-            <a href="project.html?id=costa-rica" class="card__link">Read more &rarr;</a>
-          </div>
-        </article>
-
-        <article class="card" data-category="cultural">
-          <a href="project.html?id=greece" class="card__img-wrap">
-            <div class="card__img card__img--greece"></div>
-            <span class="card__tag">Cultural</span>
-          </a>
-          <div class="card__body">
-            <p class="card__meta">Greece &bull; 12 days &bull; May &ndash; Oct</p>
-            <h3 class="card__title"><a href="project.html?id=greece">Aegean Soul — Islands of Greece</a></h3>
-            <p class="card__desc">Ancient myths, whitewashed cliffside villages, olive groves, and slow sunsets over the Aegean sea.</p>
-            <a href="project.html?id=greece" class="card__link">Read more &rarr;</a>
-          </div>
-        </article>
-
+    <a href="project.html?id=bali" class="gal-item gal-item--tall" data-cat="spiritual">
+      <div class="gal-item__bg gal-item__bg--bali"></div>
+      <div class="gal-item__info">
+        <span class="gal-item__cat">Spiritual</span>
+        <h2 class="gal-item__title">Sacred Bali Immersion</h2>
+        <p class="gal-item__meta">Indonesia &bull; 14 days</p>
       </div>
+    </a>
 
-      <!-- Empty State -->
-      <div class="empty-state" id="emptyState" style="display:none;">
-        <p>No journeys found in this category yet. Check back soon!</p>
+    <a href="project.html?id=peru" class="gal-item" data-cat="adventure">
+      <div class="gal-item__bg gal-item__bg--peru"></div>
+      <div class="gal-item__info">
+        <span class="gal-item__cat">Adventure</span>
+        <h2 class="gal-item__title">Inca Trail Pilgrimage</h2>
+        <p class="gal-item__meta">Peru &bull; 10 days</p>
       </div>
-    </div>
+    </a>
+
+    <a href="project.html?id=morocco" class="gal-item" data-cat="cultural">
+      <div class="gal-item__bg gal-item__bg--morocco"></div>
+      <div class="gal-item__info">
+        <span class="gal-item__cat">Cultural</span>
+        <h2 class="gal-item__title">Desert Soul of Morocco</h2>
+        <p class="gal-item__meta">Morocco &bull; 9 days</p>
+      </div>
+    </a>
+
+    <a href="project.html?id=patagonia" class="gal-item gal-item--wide" data-cat="nature">
+      <div class="gal-item__bg gal-item__bg--patagonia"></div>
+      <div class="gal-item__info">
+        <span class="gal-item__cat">Nature</span>
+        <h2 class="gal-item__title">Patagonia — Edge of the World</h2>
+        <p class="gal-item__meta">Chile &bull; 12 days</p>
+      </div>
+    </a>
+
+    <a href="project.html?id=india" class="gal-item" data-cat="spiritual">
+      <div class="gal-item__bg gal-item__bg--india"></div>
+      <div class="gal-item__info">
+        <span class="gal-item__cat">Spiritual</span>
+        <h2 class="gal-item__title">Golden Triangle &amp; the Ganges</h2>
+        <p class="gal-item__meta">India &bull; 21 days</p>
+      </div>
+    </a>
+
+    <a href="project.html?id=japan" class="gal-item gal-item--tall" data-cat="cultural">
+      <div class="gal-item__bg gal-item__bg--japan"></div>
+      <div class="gal-item__info">
+        <span class="gal-item__cat">Cultural</span>
+        <h2 class="gal-item__title">Japan: Ancient &amp; Electric</h2>
+        <p class="gal-item__meta">Japan &bull; 16 days</p>
+      </div>
+    </a>
+
+    <a href="project.html?id=iceland" class="gal-item" data-cat="adventure">
+      <div class="gal-item__bg gal-item__bg--iceland"></div>
+      <div class="gal-item__info">
+        <span class="gal-item__cat">Adventure</span>
+        <h2 class="gal-item__title">Iceland: Fire &amp; Ice</h2>
+        <p class="gal-item__meta">Iceland &bull; 8 days</p>
+      </div>
+    </a>
+
+    <a href="project.html?id=costa-rica" class="gal-item" data-cat="nature">
+      <div class="gal-item__bg gal-item__bg--costa-rica"></div>
+      <div class="gal-item__info">
+        <span class="gal-item__cat">Nature</span>
+        <h2 class="gal-item__title">Pura Vida: Rainforest &amp; Coast</h2>
+        <p class="gal-item__meta">Costa Rica &bull; 10 days</p>
+      </div>
+    </a>
+
+    <a href="project.html?id=greece" class="gal-item gal-item--wide" data-cat="cultural">
+      <div class="gal-item__bg gal-item__bg--greece"></div>
+      <div class="gal-item__info">
+        <span class="gal-item__cat">Cultural</span>
+        <h2 class="gal-item__title">Aegean Soul — Islands of Greece</h2>
+        <p class="gal-item__meta">Greece &bull; 12 days</p>
+      </div>
+    </a>
+
   </section>
 
-  <!-- CTA Band -->
-  <section class="cta-band">
-    <div class="container cta-band__inner">
-      <div>
-        <h2>Ready to plan your own soul-aligned journey?</h2>
-        <p>Reach out and let's talk about where the world is calling you.</p>
-      </div>
-      <a href="index.html#contact" class="btn btn--outline">Get in Touch</a>
-    </div>
-  </section>
+  <!-- EMPTY STATE -->
+  <p class="gal-empty" id="galEmpty" style="display:none">No journeys in this category yet — check back soon.</p>
 
-  <!-- Footer -->
+  <!-- FOOTER -->
   <footer class="footer">
-    <div class="container footer__inner">
-      <div class="footer__brand">
-        <p class="footer__name">Soul Aligned Travels</p>
-        <p class="footer__tagline">Journeys that nourish the soul.</p>
-      </div>
-      <nav class="footer__nav">
-        <a href="index.html">Home</a>
-        <a href="projects.html">Journeys</a>
-        <a href="index.html#about">About</a>
-        <a href="index.html#contact">Contact</a>
-      </nav>
-      <p class="footer__copy">&copy; 2026 Soul Aligned Travels. Made with love &amp; wanderlust.</p>
-    </div>
+    <p class="footer__brand">Soul Aligned Travels</p>
+    <nav class="footer__nav">
+      <a href="index.html">Home</a>
+      <a href="projects.html">Work</a>
+      <a href="index.html#about">About</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+    <p class="footer__copy">&copy; 2026 Soul Aligned Travels</p>
   </footer>
 
   <script src="main.js"></script>
