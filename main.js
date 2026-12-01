@@ -125,6 +125,9 @@ const PROPERTIES = {
     host:        'Lisa Klinkhammer',
     deliverables:'6 Reels delivered (2 bonus)',
     status:      'Completed',
+    videos: [
+      { type: 'drive', url: 'https://drive.google.com/file/d/1E0L0Xwm4CMpOhA5PosoUPBB_S45x6dtE/preview' },
+    ],
     gradient:    'radial-gradient(ellipse at 55% 45%, #2a1a08 0%, #1a2a3a 50%, #0a1218 100%)',
     intro:       'Lakefront cottage on Lake Steilacoom with spa bath, heated floors, four coffee brew methods, and a firepit right at the water’s edge. The “mama bear” of the Haven family of three properties.',
     highlights:  ['Spa bath','Heated floors','4 coffee brew methods','Firepit at the water’s edge','Part of Haven — 3 sister properties','6 Reels delivered (2 more than promised)','Content now used in paid social ads'],
@@ -336,6 +339,11 @@ function initProperty() {
       if (v.type === 'instagram') {
         return `<div class="jrny-video__item">
           <iframe src="${v.url}" allowfullscreen scrolling="no" allowtransparency></iframe>
+        </div>`;
+      }
+      if (v.type === 'drive') {
+        return `<div class="jrny-video__item">
+          <iframe src="${v.url}" allow="autoplay" allowfullscreen></iframe>
         </div>`;
       }
       if (v.type === 'video') {
