@@ -355,16 +355,31 @@ img { display: block; max-width: 100%; }
   color: rgba(255,255,255,0.55);
 }
 
-/* destination gradients */
-.sel-item__img--bali,    .gal-item__bg--bali     { background: radial-gradient(ellipse at 40% 50%, #1e4a30 0%, #0d2518 50%, #0a1a10 100%); }
-.sel-item__img--peru,    .gal-item__bg--peru     { background: radial-gradient(ellipse at 50% 40%, #2a1e10 0%, #1a1008 50%, #0f0a05 100%); }
-.sel-item__img--morocco, .gal-item__bg--morocco  { background: radial-gradient(ellipse at 60% 50%, #3a1a08 0%, #240e04 50%, #140802 100%); }
-.sel-item__img--patagonia,.gal-item__bg--patagonia{ background: radial-gradient(ellipse at 30% 60%, #0a1e2e 0%, #060e1a 50%, #040810 100%); }
-.sel-item__img--india,   .gal-item__bg--india    { background: radial-gradient(ellipse at 55% 45%, #2a1008 0%, #1a0804 50%, #100603 100%); }
-.sel-item__img--japan,   .gal-item__bg--japan    { background: radial-gradient(ellipse at 45% 55%, #1a0818 0%, #100410 50%, #080308 100%); }
-.sel-item__img--iceland, .gal-item__bg--iceland  { background: radial-gradient(ellipse at 35% 40%, #081828 0%, #040e1a 50%, #020810 100%); }
-.sel-item__img--costa-rica,.gal-item__bg--costa-rica{ background: radial-gradient(ellipse at 50% 50%, #081e10 0%, #040e08 50%, #020804 100%); }
-.sel-item__img--greece,  .gal-item__bg--greece   { background: radial-gradient(ellipse at 60% 40%, #0a1828 0%, #060e1a 50%, #04080f 100%); }
+/* PNW property gradients */
+.sel-item__img--bald-seagle, .gal-item__bg--bald-seagle {
+  background: radial-gradient(ellipse at 35% 55%, #0a1a2a 0%, #0d1520 55%, #060a10 100%);
+}
+.sel-item__img--chestnut, .gal-item__bg--chestnut {
+  background: radial-gradient(ellipse at 55% 45%, #2a1a08 0%, #1a2a3a 50%, #0a1218 100%);
+}
+.sel-item__img--vashon, .gal-item__bg--vashon,
+.sel-item__img--lodges-on-vashon, .gal-item__bg--lodges-on-vashon {
+  background: radial-gradient(ellipse at 40% 50%, #1a3020 0%, #0d1f14 55%, #080f0a 100%);
+}
+.sel-item__img--rain-society, .gal-item__bg--rain-society {
+  background: radial-gradient(ellipse at 45% 50%, #1a2a1e 0%, #101a12 55%, #060d08 100%);
+}
+.sel-item__img--little-leaf, .gal-item__bg--little-leaf {
+  background: radial-gradient(ellipse at 40% 60%, #182814 0%, #0f1a0a 55%, #080d05 100%);
+}
+.sel-item__img--heron, .gal-item__bg--heron,
+.sel-item__img--heron-house, .gal-item__bg--heron-house {
+  background: radial-gradient(ellipse at 60% 40%, #0a1e1e 0%, #061414 55%, #030808 100%);
+}
+.sel-item__img--puyallup, .gal-item__bg--puyallup,
+.sel-item__img--puyallup-cottage, .gal-item__bg--puyallup-cottage {
+  background: radial-gradient(ellipse at 50% 50%, #1a2a10 0%, #0f1a0a 55%, #080d05 100%);
+}
 
 
 /* ============================================================
@@ -670,6 +685,128 @@ img { display: block; max-width: 100%; }
   text-align: center;
 }
 
+/* ---- Status badges on gallery items ---- */
+.gal-item__status {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  background: rgba(255,255,255,0.12);
+  color: rgba(255,255,255,0.75);
+  border: 1px solid rgba(255,255,255,0.15);
+  backdrop-filter: blur(4px);
+  border-radius: 2px;
+  z-index: 2;
+}
+.gal-item__status--paid {
+  background: rgba(201,168,124,0.2);
+  color: var(--accent);
+  border-color: rgba(201,168,124,0.4);
+}
+.gal-item__status--soon {
+  background: rgba(255,255,255,0.06);
+  color: rgba(255,255,255,0.45);
+  border-color: rgba(255,255,255,0.1);
+}
+
+/* ---- Upcoming item dimming ---- */
+.sel-item--upcoming .sel-item__img,
+.sel-item--upcoming .gal-item__bg {
+  opacity: 0.55;
+}
+.sel-item--upcoming:hover .sel-item__img,
+.sel-item--upcoming:hover .gal-item__bg {
+  opacity: 0.75;
+}
+.sel-item__badge {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  background: rgba(255,255,255,0.08);
+  color: rgba(255,255,255,0.45);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 2px;
+  z-index: 2;
+}
+
+
+/* ============================================================
+   CTA BAND (projects page)
+   ============================================================ */
+.cta-band {
+  border-top: 1px solid var(--border);
+  padding: 80px 48px;
+}
+.cta-band__inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+.cta-band h2 {
+  font-family: var(--ff-serif);
+  font-size: clamp(28px, 3.5vw, 48px);
+  font-weight: 400;
+  color: var(--white);
+  line-height: 1.15;
+}
+.cta-band h2 em { font-style: italic; color: var(--accent); }
+.cta-band p { font-size: 13px; color: var(--muted); margin-top: 8px; }
+
+/* ============================================================
+   VIDEO SECTION (single property page)
+   ============================================================ */
+.jrny-video {
+  margin: 60px 0;
+}
+.jrny-video__label {
+  margin-bottom: 20px;
+}
+.jrny-video__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 4px;
+}
+.jrny-video__item {
+  position: relative;
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  aspect-ratio: 9/16;
+}
+.jrny-video__item iframe,
+.jrny-video__item video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border: none;
+}
+.jrny-video__placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: var(--muted);
+}
+.jrny-video__placeholder svg { opacity: 0.3; }
+.jrny-video__placeholder span { font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; }
 
 /* ============================================================
    JOURNEY HERO (single page)

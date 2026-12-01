@@ -2,10 +2,10 @@
    Soul Aligned Travels — main.js
    ============================================================ */
 
-/* ---- Nav: scroll class + mobile burger ---- */
-const nav     = document.getElementById('nav');
-const burger  = document.getElementById('navBurger');
-const menu    = document.getElementById('navMenu');
+/* ---- Nav scroll + mobile burger ---- */
+const nav    = document.getElementById('nav');
+const burger = document.getElementById('navBurger');
+const menu   = document.getElementById('navMenu');
 
 function updateNav() {
   if (!nav) return;
@@ -33,12 +33,12 @@ if (burger && menu) {
 /* ---- Hero background crossfade ---- */
 const heroImgs = document.querySelectorAll('.hero__img');
 if (heroImgs.length) {
-  let current = 0;
+  let cur = 0;
   heroImgs[0].classList.add('active');
   setInterval(() => {
-    heroImgs[current].classList.remove('active');
-    current = (current + 1) % heroImgs.length;
-    heroImgs[current].classList.add('active');
+    heroImgs[cur].classList.remove('active');
+    cur = (cur + 1) % heroImgs.length;
+    heroImgs[cur].classList.add('active');
   }, 5000);
 }
 
@@ -54,7 +54,8 @@ filterBtns.forEach(btn => {
     const filter = btn.dataset.filter;
     let count = 0;
     galItems.forEach(item => {
-      const show = filter === 'all' || item.dataset.cat === filter;
+      const cats = (item.dataset.cat || '').split(' ');
+      const show = filter === 'all' || cats.includes(filter);
       item.style.display = show ? '' : 'none';
       if (show) count++;
     });
@@ -81,116 +82,208 @@ if (form) {
   });
 }
 
-/* ---- Journey data ---- */
-const JOURNEYS = {
-  bali: {
-    title:    'Sacred Bali Immersion',
-    cat:      'Spiritual',
-    meta:     'Indonesia \u2022 14 days \u2022 Apr \u2013 Oct',
-    dest:     'Bali, Indonesia',
-    dur:      '14 days',
-    time:     'April \u2013 October',
-    category: 'Spiritual & Wellness',
-    diff:     'Moderate',
-    intro:    'Temple ceremonies, rice terrace walks, and sunrise yoga at the heart of the Island of Gods. A 14-day immersion designed to let Bali\u2019s sacred heart work on you.',
-    gradient: 'radial-gradient(ellipse at 40% 50%, #1e4a30 0%, #0d2518 50%, #050f0a 100%)',
-    highlights: ['Sunrise ceremony at Pura Besakih','Rice terrace walk in Tegallalang','Daily yoga & meditation','Traditional Kecak fire dance','Cooking class with a local family'],
+/* ---- Property collaboration data ---- */
+const PROPERTIES = {
+  'bald-seagle': {
+    title:       'The Bald Seagle',
+    cat:         'Paid Collab • Waterfront',
+    meta:        'Port Orchard, WA • Puget Sound • Nov 9–13, 2026',
+    location:    'Port Orchard, WA',
+    dates:       'Nov 9–13, 2026',
+    type:        'Paid Collaboration',
+    host:        'Rachel',
+    deliverables:'Reels',
+    status:      'Content in Progress',
+    gradient:    'radial-gradient(ellipse at 35% 55%, #0a1a2a 0%, #0d1520 55%, #060a10 100%)',
+    intro:       'MCM waterfront retreat on Puget Sound — soaking tub, wood-burning stove, kayaks, and unobstructed views of Rich Passage. The first paid collaboration for Soul Aligned Travels.',
+    highlights:  ['Furnished waterfront deck','Unobstructed views of Rich Passage','Soaking tub','Wood-burning stove','Kayaks included'],
     body: `
-      <h2>The Invitation</h2>
-      <p>Bali is not just a destination \u2014 it is a mirror. The moment you step off the plane and breathe in the scent of frangipani and incense, something in you begins to soften.</p>
-      <div class="pull-quote">\u201CBali doesn\u2019t ask you to believe anything. It simply shows you beauty until belief becomes irrelevant.\u201D</div>
-      <h2>The Journey Unfolds</h2>
-      <p><strong>Days 1\u20133:</strong> Arrive in Ubud. Rice-field villa, Balinese healing massage, morning meditation over the jungle canopy.</p>
-      <p><strong>Days 4\u20136:</strong> Temple circuit. Sunrise at Pura Lempuyang, full moon ceremony at Pura Besakih draped in ancient offerings and cloud.</p>
-      <p><strong>Days 7\u20139:</strong> North Bali & the Mountains. Waterfalls, clove plantations, and the village of Munduk. Trek to Lake Tamblingan at dawn.</p>
-      <p><strong>Days 10\u201312:</strong> Seminyak & coast. Yoga at sunrise, long beach walks, fresh seafood, optional surfing.</p>
-      <p><strong>Days 13\u201314:</strong> Integration & farewell. Closing ceremony with a local healer, a final walk through the Monkey Forest.</p>
-      <h2>What to Expect</h2>
+      <h2>The Property</h2>
+      <p>The Bald Seagle is a mid-century modern waterfront retreat sitting right on Puget Sound in Port Orchard. It’s the kind of place that immediately slows your nervous system down — a wall of windows facing Rich Passage, a wood-burning stove to curl up beside, a soaking tub with a view.</p>
+      <div class="pull-quote">“First paid collaboration for Soul Aligned Travels — and the kind of stay that makes you understand why people fall in love with the PNW.”</div>
+      <h2>The Collaboration</h2>
+      <p>Rachel reached out for content that would capture the MCM character and the unbeatable waterfront setting. We spent five days living in the space, shooting at golden hour on the deck, kayaking at dawn, and capturing the warmth of the interior in the evenings.</p>
+      <p>The brief was to show the property as an escape — a place to actually decompress, not just check in.</p>
+      <h2>What We Captured</h2>
       <ul>
-        <li>Daily movement \u2014 yoga, walking, or light trekking</li>
-        <li>Encounters with genuine Balinese spiritual practice</li>
-        <li>Accommodation in boutique guesthouses and jungle villas</li>
-        <li>Meals that honor both body and culture</li>
+        <li>Golden hour on the furnished waterfront deck</li>
+        <li>Kayak launch at dawn, Rich Passage in the background</li>
+        <li>Fireside evenings with the wood-burning stove</li>
+        <li>Soaking tub with Puget Sound views</li>
+        <li>MCM interior details and styling</li>
       </ul>
     `,
   },
-  peru: {
-    title:    'Inca Trail Pilgrimage',
-    cat:      'Adventure',
-    meta:     'Peru \u2022 10 days \u2022 May \u2013 Sep',
-    dest:     'Cusco & Machu Picchu',
-    dur:      '10 days',
-    time:     'May \u2013 September',
-    category: 'Adventure & History',
-    diff:     'Challenging',
-    intro:    'Follow ancient Inca paths through cloud forests and mountain passes to the lost city of Machu Picchu. A true pilgrimage on sacred ground.',
-    gradient: 'radial-gradient(ellipse at 50% 40%, #2a1e10 0%, #1a1008 50%, #0f0a05 100%)',
-    highlights: ['Classic 4-day Inca Trail trek','Sunrise at the Sun Gate (Inti Punku)','Day in Cusco & the Sacred Valley','Pisac market & local artisans','Andean food & Pisco ceremony'],
+
+  'chestnut-cottage': {
+    title:       'Chestnut Cottage at Haven',
+    cat:         'Trade • Lakefront',
+    meta:        'Lakewood, WA • Lake Steilacoom • Oct 20–22, 2026',
+    location:    'Lakewood, WA',
+    dates:       'Oct 20–22, 2026',
+    type:        'Trade Collaboration',
+    host:        'Lisa Klinkhammer',
+    deliverables:'6 Reels delivered (2 bonus)',
+    status:      'Completed',
+    videoNote:   'Add your Reel embed URLs or video files here',
+    gradient:    'radial-gradient(ellipse at 55% 45%, #2a1a08 0%, #1a2a3a 50%, #0a1218 100%)',
+    intro:       'Lakefront cottage on Lake Steilacoom with spa bath, heated floors, four coffee brew methods, and a firepit right at the water’s edge. The “mama bear” of the Haven family of three properties.',
+    highlights:  ['Spa bath','Heated floors','4 coffee brew methods','Firepit at the water’s edge','Part of Haven — 3 sister properties','6 Reels delivered (2 more than promised)','Content now used in paid social ads'],
     body: `
-      <h2>Why This Journey</h2>
-      <p>The Inca Trail is not simply a hike \u2014 it is a pilgrimage that has moved people for centuries. Every stone underfoot was placed by Inca hands.</p>
-      <div class="pull-quote">\u201CThe mountains don\u2019t care about your plans. They only ask that you show up, one step at a time.\u201D</div>
-      <h2>Day by Day</h2>
-      <p><strong>Days 1\u20132:</strong> Cusco acclimatization. Coca tea, Plaza de Armas, the Qorikancha sun temple.</p>
-      <p><strong>Days 3\u20134:</strong> Sacred Valley. Ollantaytambo, Pisac ruins, time with local weavers.</p>
-      <p><strong>Days 5\u20138:</strong> The Trail. Four days on the classic route. Day two peaks at Dead Woman\u2019s Pass at 4,215 meters.</p>
-      <p><strong>Day 9:</strong> Machu Picchu at dawn through the Sun Gate. The citadel reveals itself in layers as the mist lifts.</p>
-      <p><strong>Day 10:</strong> Train back to Cusco, final meal, toast.</p>
+      <h2>The Property</h2>
+      <p>Chestnut Cottage is the “mama bear” of Haven — a family of three lakefront properties on Lake Steilacoom in Lakewood. It’s warm, considered, and completely dialed in: heated floors underfoot, a spa bath to sink into, four different ways to brew your morning coffee, and a firepit positioned right at the water’s edge.</p>
+      <div class="pull-quote">“Lisa delivered six reels — two more than promised — and is now using them for paid social ads. That’s the goal.”</div>
+      <h2>The Collaboration</h2>
+      <p>Host Lisa Klinkhammer manages all three Haven properties: Chestnut Cottage (mama bear), Heron House (papa bear), and Little Leaf (baby bear). This was our first stay together, and the brief was to capture the warmth and intention behind the curation of the space.</p>
+      <p>We over-delivered — six reels instead of four — because the property kept giving. Lisa has since used the content in paid social ads, which is exactly the outcome we aim for.</p>
+      <h2>What We Captured</h2>
+      <ul>
+        <li>Evening firepit at the lake’s edge, water reflecting the sky</li>
+        <li>Morning coffee ritual — all four brew methods</li>
+        <li>Spa bath scenes with lake views</li>
+        <li>The warmth of heated floors on a crisp October morning</li>
+        <li>Cottage exterior in autumn light</li>
+        <li>Quiet dock moments at sunrise</li>
+      </ul>
     `,
   },
-  morocco: {
-    title:    'Desert Soul of Morocco',
-    cat:      'Cultural',
-    meta:     'Morocco \u2022 9 days \u2022 Year-round',
-    dest:     'Marrakech to Merzouga',
-    dur:      '9 days',
-    time:     'Year-round (avoid Jul\u2013Aug)',
-    category: 'Cultural Immersion',
-    diff:     'Easy\u2013Moderate',
-    intro:    'From the medinas of Marrakech to sleeping under stars in the Sahara dunes of Merzouga. Nine days barely enough \u2014 but enough to fall irrevocably in love.',
-    gradient: 'radial-gradient(ellipse at 60% 50%, #3a1a08 0%, #240e04 50%, #140802 100%)',
-    highlights: ['Marrakech medina & Djemaa el-Fna','Atlas Mountain village visit','Sahara camel ride at sunset','Overnight desert camp under stars','Fès medina with a local guide'],
+
+  'lodges-on-vashon': {
+    title:       'Lodges on Vashon',
+    cat:         'Trade • Island',
+    meta:        'Vashon Island, WA • July 2026 • 2 nights',
+    location:    'Vashon Island, WA',
+    dates:       'July 2026',
+    type:        'Trade Collaboration',
+    host:        'Toña Molina Zubia (COO)',
+    deliverables:'Reels delivered',
+    status:      'Completed — First SAT Collab',
+    videoNote:   'Add your Reel embed URLs or video files here',
+    gradient:    'radial-gradient(ellipse at 40% 50%, #1a3020 0%, #0d1f14 55%, #080f0a 100%)',
+    intro:       'Boutique lodges on Vashon Island — the first ever Soul Aligned Travels collaboration. A two-night stay that set the tone for everything that followed.',
+    highlights:  ['Boutique island lodges','Vashon Island ferry access','First SAT collaboration','Reels delivered'],
     body: `
-      <h2>A Land of Contrasts</h2>
-      <p>Morocco is sensory abundance. The call to prayer at dawn, labyrinthine medinas designed to make you blissfully lost, the scent of cumin and rose water, the silence of the desert at night.</p>
-      <div class="pull-quote">\u201CThe Sahara teaches you the value of one thing at a time: one star, one breath, one grain of sand.\u201D</div>
-      <h2>The Route</h2>
-      <p><strong>Days 1\u20133:</strong> Marrakech. Souks, Djemaa el-Fna at dusk, Bahia Palace, cooking class in a riad kitchen.</p>
-      <p><strong>Day 4:</strong> Atlas Mountains. Berber village of Imlil \u2014 mint tea, clay-oven bread, views that make city life feel very far away.</p>
-      <p><strong>Days 5\u20136:</strong> Erg Chebbi & the Sahara. Camel ride into the dunes at sunset. Luxury desert camp, firelight dinner, an entire galaxy overhead.</p>
-      <p><strong>Days 7\u20138:</strong> Fès. The world\u2019s largest living medieval city. Chouara tannery, intricate madrasas, rooftop coffee.</p>
-      <p><strong>Day 9:</strong> A last glass of mint tea, and a passport full of more than just stamps.</p>
+      <h2>Where It All Began</h2>
+      <p>Every story has a first chapter. For Soul Aligned Travels, it was here — Lodges on Vashon, a collection of boutique lodges on Vashon Island, Washington. A two-night trade stay that turned into the foundation of everything this brand has become.</p>
+      <div class="pull-quote">“The one that started it all. Vashon Island in July, and a collaboration that showed me exactly what this work could be.”</div>
+      <h2>The Collaboration</h2>
+      <p>Host Toña Molina Zubia (COO) brought us in to capture the distinctive character of the lodges — the quiet of island life, the beauty of the architecture, and the feeling of being completely away from the city without being far from it.</p>
+      <p>Vashon Island is accessible only by ferry, which creates a natural decompression ritual just getting there. The lodges lean into that: they’re designed to feel like a destination, not just a place to sleep.</p>
+      <h2>What We Captured</h2>
+      <ul>
+        <li>Lodge exteriors in the island summer light</li>
+        <li>The ferry crossing — Seattle skyline receding</li>
+        <li>Interior warmth and architectural details</li>
+        <li>Island exploration — farms, art, slow mornings</li>
+      </ul>
+    `,
+  },
+
+  'rain-society': {
+    title:       'Vashon ⬦ The Rain Society',
+    cat:         'Trade • Wellness',
+    meta:        'Vashon Island, WA • December 17, 2026',
+    location:    'Vashon Island, WA',
+    dates:       'December 17, 2026',
+    type:        'Trade Collaboration',
+    host:        'Toña Molina Zubia',
+    deliverables:'Launch content',
+    status:      'Upcoming — Dec 17',
+    gradient:    'radial-gradient(ellipse at 45% 50%, #1a2a1e 0%, #101a12 55%, #060d08 100%)',
+    intro:       'A return to Vashon Island to capture the launch of a new wellness package: sauna, cold plunge, red light therapy, and a salt cave at The Rain Society, paired with a Lodges stay.',
+    highlights:  ['Sauna','Cold plunge','Red light therapy','Salt cave','Paired Lodges stay','Wellness launch content'],
+    body: `
+      <h2>A Return to Vashon</h2>
+      <p>Lodges on Vashon is launching a new wellness partnership with The Rain Society, opening December 8. We’re returning to the island on December 17 to capture the launch — a full wellness immersion pairing the lodge stay with the new sauna, cold plunge, red light therapy, and salt cave experience.</p>
+      <div class="pull-quote">“The perfect PNW winter wellness escape — and we get to be the ones who introduce it to the world.”</div>
+      <h2>The Collaboration</h2>
+      <p>This one-night stay is focused on launch content for The Rain Society’s new wellness offerings. The brief is to show the full arc: arriving at the lodges, moving into the wellness space, the contrast of heat and cold, and the deep quiet that follows.</p>
+      <p>Winter on Vashon has a different texture than summer — moodier, more atmospheric, perfect for the wellness story we’re telling.</p>
+    `,
+  },
+
+  'little-leaf': {
+    title:       'Little Leaf Cottage at Haven',
+    cat:         'Trade • Couples Retreat',
+    meta:        'Lakewood, WA • Lake Steilacoom • Dates TBD',
+    location:    'Lakewood, WA',
+    dates:       'TBD',
+    type:        'Trade Collaboration',
+    host:        'Lisa Klinkhammer',
+    deliverables:'Reels',
+    status:      'Upcoming',
+    gradient:    'radial-gradient(ellipse at 40% 60%, #182814 0%, #0f1a0a 55%, #080d05 100%)',
+    intro:       'The “baby bear” of the Haven family on Lake Steilacoom. A couples retreat collaboration with Michael — capturing the smaller, cozier side of the Haven experience.',
+    highlights:  ['Cozy couples retreat','Part of the Haven family','Lake Steilacoom access','Flexible timing'],
+    body: `
+      <h2>The Baby Bear</h2>
+      <p>Little Leaf is the smallest and most intimate of the three Haven properties on Lake Steilacoom — the “baby bear” to Chestnut Cottage’s mama and Heron House’s papa. We’ll be approaching this one as a couples retreat collaboration with Michael.</p>
+      <div class="pull-quote">“Small but perfect — Little Leaf is Haven at its most intimate.”</div>
+      <h2>The Collaboration</h2>
+      <p>After the success of the Chestnut Cottage content (now running as paid social ads), host Lisa Klinkhammer has invited us back to document Little Leaf. The angle will be romantic and cozy — a weekend escape for two.</p>
+      <p>Dates are flexible. Stay tuned.</p>
+    `,
+  },
+
+  'heron-house': {
+    title:       'Heron House at Haven',
+    cat:         'Trade • Lakefront',
+    meta:        'Lakewood, WA • Lake Steilacoom • Available Dec 1',
+    location:    'Lakewood, WA',
+    dates:       'Available Dec 1, 2026',
+    type:        'Trade Collaboration',
+    host:        'Lisa Klinkhammer',
+    deliverables:'Reels',
+    status:      'Upcoming',
+    gradient:    'radial-gradient(ellipse at 60% 40%, #0a1e1e 0%, #061414 55%, #030808 100%)',
+    intro:       'The “papa bear” of Haven — the largest of the three Lake Steilacoom properties. Available from December 1. Part of the ongoing Haven collaboration with host Lisa Klinkhammer.',
+    highlights:  ['Largest Haven property','Lake Steilacoom','Part of the Haven family','Available Dec 1'],
+    body: `
+      <h2>The Papa Bear</h2>
+      <p>Heron House is the largest of the three Haven properties — the “papa bear” to Chestnut Cottage and Little Leaf. It sits on the same stretch of Lake Steilacoom in Lakewood, sharing the same water access, the same firepit culture, and the same intention behind the curation.</p>
+      <div class="pull-quote">“The full Haven trilogy — we started with Chestnut, we’re doing Little Leaf, and Heron House completes the story.”</div>
+      <h2>The Collaboration</h2>
+      <p>Host Lisa Klinkhammer has the property available from December 1. No dates are set yet, but this is the final piece of the Haven collaboration arc — giving us a complete content library for all three properties and a full picture of what a stay at Haven looks like.</p>
+    `,
+  },
+
+  'puyallup-cottage': {
+    title:       'Puyallup Riverfront Cottage',
+    cat:         'Trade • Riverfront',
+    meta:        'Puyallup, WA • Puyallup River • Dates TBD',
+    location:    'Puyallup, WA',
+    dates:       'TBD',
+    type:        'Trade Collaboration',
+    host:        'Lisa Klinkhammer',
+    deliverables:'Reels',
+    status:      'Upcoming',
+    gradient:    'radial-gradient(ellipse at 50% 50%, #1a2a10 0%, #0f1a0a 55%, #080d05 100%)',
+    intro:       'A cozy cottage on the Puyallup River — separate from the Haven properties. A potential sisters trip collab with Caroline. Dates to be confirmed.',
+    highlights:  ['Riverside location','Puyallup River','Separate from Haven properties','Sisters trip angle'],
+    body: `
+      <h2>The Property</h2>
+      <p>Host Lisa Klinkhammer also manages this riverside cottage on the Puyallup River — entirely separate from the Haven family of properties in Lakewood. It’s a cozy, intimate space with a very different energy: the sound of a river instead of a lake, a more wooded, tucked-away feeling.</p>
+      <div class="pull-quote">“A river cottage, a sisters trip, and the kind of content that makes people want to pack a bag immediately.”</div>
+      <h2>The Collaboration</h2>
+      <p>A sisters trip content angle with Caroline was initially planned for this one, but the window may have shifted. Dates are TBD — we’re keeping it flexible and will confirm when the timing is right.</p>
     `,
   },
 };
 
-function defaultJourney(id) {
-  const title = id.replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
-  return {
-    title,
-    cat:      'Journey',
-    meta:     'Destination \u2022 Details coming soon',
-    dest:     title,
-    dur:      'TBC',
-    time:     'TBC',
-    category: 'Travel',
-    diff:     'TBC',
-    intro:    'A full guide for this destination is coming soon. Reach out and let\u2019s talk about building your perfect itinerary.',
-    gradient: 'radial-gradient(ellipse at 40% 50%, #1a1a1a 0%, #0d0d0d 100%)',
-    highlights: ['Full details coming soon'],
-    body: `<h2>Coming Soon</h2><p>This destination is being documented. In the meantime, <a href="index.html#contact" style="color:var(--accent)">get in touch</a> to start planning.</p>`,
-  };
-}
-
-/* ---- Init single journey page ---- */
-function initJourney() {
+/* ---- Init single property page ---- */
+function initProperty() {
   const titleEl = document.getElementById('jrnyTitle');
   if (!titleEl) return;
 
-  const id = new URLSearchParams(window.location.search).get('id') || 'bali';
-  const d  = JOURNEYS[id] || defaultJourney(id);
+  const id = new URLSearchParams(window.location.search).get('id') || 'bald-seagle';
+  const d  = PROPERTIES[id];
 
-  document.title = `${d.title} \u2014 Soul Aligned Travels`;
+  if (!d) {
+    titleEl.textContent = 'Coming Soon';
+    return;
+  }
+
+  document.title = `${d.title} — Soul Aligned Travels`;
 
   const set = (sel, val, html) => {
     const el = document.getElementById(sel);
@@ -198,10 +291,10 @@ function initJourney() {
     if (html) el.innerHTML = val; else el.textContent = val;
   };
 
-  set('jrnyTitle',    d.title);
-  set('jrnyCat',      d.cat);
-  set('jrnyMeta',     d.meta);
-  set('jrnyBody',     d.body, true);
+  set('jrnyTitle',     d.title);
+  set('jrnyCat',       d.cat);
+  set('jrnyMeta',      d.meta);
+  set('jrnyBody',      d.body, true);
   set('jrnyIntroLeft', `<p>${d.intro}</p>`, true);
 
   const hero = document.getElementById('jrnyHero');
@@ -211,18 +304,19 @@ function initJourney() {
   if (imgFull) imgFull.style.background = d.gradient;
 
   const img2a = document.getElementById('jrnyImg2a');
-  if (img2a) img2a.style.background = d.gradient.replace('40% 50%', '25% 60%');
+  if (img2a) img2a.style.background = d.gradient.replace(/ellipse at [\d%]+ [\d%]+/, 'ellipse at 25% 60%');
   const img2b = document.getElementById('jrnyImg2b');
-  if (img2b) img2b.style.background = d.gradient.replace('40% 50%', '70% 35%');
+  if (img2b) img2b.style.background = d.gradient.replace(/ellipse at [\d%]+ [\d%]+/, 'ellipse at 70% 35%');
 
   const specs = document.getElementById('jrnySpecs');
   if (specs) {
     specs.innerHTML = [
-      ['Destination', d.dest],
-      ['Duration',    d.dur],
-      ['Best time',   d.time],
-      ['Category',    d.category],
-      ['Difficulty',  d.diff],
+      ['Location',     d.location],
+      ['Stay Dates',   d.dates],
+      ['Type',         d.type],
+      ['Host',         d.host],
+      ['Deliverables', d.deliverables],
+      ['Status',       d.status],
     ].map(([k, v]) => `<li><span>${k}</span><strong>${v}</strong></li>`).join('');
   }
 
@@ -230,9 +324,47 @@ function initJourney() {
   if (hlList) {
     hlList.innerHTML = d.highlights.map(h => `<li>${h}</li>`).join('');
   }
+
+  // Video section
+  const videoSection = document.getElementById('jrnyVideo');
+  const videoGrid    = document.getElementById('jrnyVideoGrid');
+  if (videoSection && videoGrid && d.videos && d.videos.length) {
+    videoSection.style.display = '';
+    videoGrid.innerHTML = d.videos.map(v => {
+      if (v.type === 'instagram') {
+        return `<div class="jrny-video__item">
+          <iframe src="${v.url}" allowfullscreen scrolling="no" allowtransparency></iframe>
+        </div>`;
+      }
+      if (v.type === 'video') {
+        return `<div class="jrny-video__item">
+          <video src="${v.url}" controls playsinline muted loop></video>
+        </div>`;
+      }
+      return '';
+    }).join('');
+  }
+
+  // Update "More Work" to exclude current
+  const moreGrid = document.getElementById('moreGrid');
+  if (moreGrid) {
+    const others = Object.entries(PROPERTIES)
+      .filter(([k]) => k !== id)
+      .slice(0, 3);
+    moreGrid.innerHTML = others.map(([k, p]) => `
+      <a href="project.html?id=${k}" class="gal-item">
+        <div class="gal-item__bg gal-item__bg--${k.replace(/-/g, '-')}"></div>
+        <div class="gal-item__info">
+          <span class="gal-item__cat">${p.cat}</span>
+          <h2 class="gal-item__title">${p.title}</h2>
+          <p class="gal-item__meta">${p.location}</p>
+        </div>
+      </a>
+    `).join('');
+  }
 }
 
-initJourney();
+initProperty();
 
 /* ---- Fade-in on scroll ---- */
 function initFade() {
@@ -241,7 +373,7 @@ function initFade() {
   const io = new IntersectionObserver((entries) => {
     entries.forEach(e => {
       if (e.isIntersecting) {
-        e.target.style.opacity = '1';
+        e.target.style.opacity   = '1';
         e.target.style.transform = 'translateY(0)';
         io.unobserve(e.target);
       }
