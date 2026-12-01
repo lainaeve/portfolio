@@ -159,6 +159,7 @@ const PROPERTIES = {
     status:      'Completed — First SAT Collab',
     videos: [
       { type: 'instagram', url: 'https://www.instagram.com/reel/DcQ-qyEoV-l/embed/' },
+      { type: 'instagram', url: 'https://www.instagram.com/reel/Db8vsFVI_69/embed/' },
     ],
     gradient:    'radial-gradient(ellipse at 40% 50%, #1a3020 0%, #0d1f14 55%, #080f0a 100%)',
     intro:       'Boutique lodges on Vashon Island — the first ever Soul Aligned Travels collaboration. A two-night stay that set the tone for everything that followed.',
