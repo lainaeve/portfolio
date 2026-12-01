@@ -127,6 +127,11 @@ const PROPERTIES = {
     status:      'Completed',
     videos: [
       { type: 'drive', url: 'https://drive.google.com/file/d/1E0L0Xwm4CMpOhA5PosoUPBB_S45x6dtE/preview' },
+      { type: 'drive', url: 'https://drive.google.com/file/d/1julGF92jjBrdp-T_q_z314Zm-il5pnZc/preview' },
+      { type: 'drive', url: 'https://drive.google.com/file/d/1R2JDDkM58kzmSRBfJ-hW-BQFnXlOEAvx/preview' },
+      { type: 'drive', url: 'https://drive.google.com/file/d/1La21yQipEjvVUeyLzxQxoDY-BkbjDPLI/preview' },
+      { type: 'drive', url: 'https://drive.google.com/file/d/1nEG4g06sF0qMSj-UQHCBRjIgVQUR3hI3/preview' },
+      { type: 'drive', url: 'https://drive.google.com/file/d/1txzB8oBsmjFvju2t-27nkwdqTqq773KO/preview' },
     ],
     gradient:    'radial-gradient(ellipse at 55% 45%, #2a1a08 0%, #1a2a3a 50%, #0a1218 100%)',
     intro:       'Lakefront cottage on Lake Steilacoom with spa bath, heated floors, four coffee brew methods, and a firepit right at the water’s edge. The “mama bear” of the Haven family of three properties.',
