@@ -125,7 +125,6 @@ const PROPERTIES = {
     host:        'Lisa Klinkhammer',
     deliverables:'6 Reels delivered (2 bonus)',
     status:      'Completed',
-    videoNote:   'Add your Reel embed URLs or video files here',
     gradient:    'radial-gradient(ellipse at 55% 45%, #2a1a08 0%, #1a2a3a 50%, #0a1218 100%)',
     intro:       'Lakefront cottage on Lake Steilacoom with spa bath, heated floors, four coffee brew methods, and a firepit right at the water’s edge. The “mama bear” of the Haven family of three properties.',
     highlights:  ['Spa bath','Heated floors','4 coffee brew methods','Firepit at the water’s edge','Part of Haven — 3 sister properties','6 Reels delivered (2 more than promised)','Content now used in paid social ads'],
@@ -158,7 +157,9 @@ const PROPERTIES = {
     host:        'Toña Molina Zubia (COO)',
     deliverables:'Reels delivered',
     status:      'Completed — First SAT Collab',
-    videoNote:   'Add your Reel embed URLs or video files here',
+    videos: [
+      { type: 'instagram', url: 'https://www.instagram.com/reel/DcQ-qyEoV-l/embed/' },
+    ],
     gradient:    'radial-gradient(ellipse at 40% 50%, #1a3020 0%, #0d1f14 55%, #080f0a 100%)',
     intro:       'Boutique lodges on Vashon Island — the first ever Soul Aligned Travels collaboration. A two-night stay that set the tone for everything that followed.',
     highlights:  ['Boutique island lodges','Vashon Island ferry access','First SAT collaboration','Reels delivered'],
